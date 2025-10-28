@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Calculator - Prompt Minds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        body {
+            background: #0B0C10;
+            color: #C5C6C7;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: #1F2833;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeInDown 1s;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #66FCF1, #45A29E);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+        }
+        
+        .logo-circle span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1F2833;
+        }
+        
+        .header h1 {
+            color: #66FCF1;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* Navigation Styles */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #C5C6C7;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: #66FCF1;
+            color: #1F2833;
+            transform: translateY(-2px);
+        }
+        
+        /* Toggle Button */
+        .toggle-button {
+            background: #66FCF1;
+            color: #1F2833;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-button:hover {
+            background: #45A29E;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        /* Left Sidebar - Calculator Categories */
+        .sidebar {
+            background: #1F2833;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 20px;
+        }
+        
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #66FCF1;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #45A29E;
+        }
+        
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-item {
+            margin-bottom: 12px;
+        }
+        
+        .category-item a {
+            color: #C5C6C7;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .category-item a:hover {
+            background: linear-gradient(135deg, #66FCF1, #45A29E);
+            color: #1F2833;
+            transform: translateY(-2px);
+            border-color: #66FCF1;
+        }
+        
+        /* Calculator Content */
+        .calculator-content {
+            background: #1F2833;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        .calculator-header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .calculator-header h1 {
+            color: #66FCF1;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #66FCF1, #45A29E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .calculator-header p {
+            color: #C5C6C7;
+            font-size: 1.1rem;
+        }
+        
+        /* Calculator Form */
+        .calculator-form {
+            background: #0B0C10;
+            border: 2px solid #45A29E;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #66FCF1;
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #45A29E;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #1F2833;
+            color: #C5C6C7;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #66FCF1;
+            box-shadow: 0 0 0 3px rgba(102, 252, 241, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        select.form-control {
+            background: #1F2833 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2366FCF1' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") no-repeat right 15px center;
+            background-size: 12px;
+            padding-right: 40px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #66FCF1, #45A29E);
+            color: #1F2833;
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 252, 241, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #1F2833;
+            color: #66FCF1;
+            border: 2px solid #45A29E;
+        }
+        
+        .btn-secondary:hover {
+            background: #45A29E;
+            color: #1F2833;
+            transform: translateY(-3px);
+        }
+        
+        /* Results Section */
+        .results-container {
+            background: linear-gradient(135deg, #1F2833, #0B0C10);
+            border: 2px solid #45A29E;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #45A29E;
+        }
+        
+        .results-title {
+            color: #66FCF1;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .result-card {
+            background: #1F2833;
+            border: 2px solid #45A29E;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            border-color: #66FCF1;
+            box-shadow: 0 10px 25px rgba(102, 252, 241, 0.2);
+        }
+        
+        .result-time {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #66FCF1;
+            margin-bottom: 8px;
+        }
+        
+        .result-desc {
+            font-size: 0.9rem;
+            color: #C5C6C7;
+        }
+        
+        /* Information Sections */
+        .info-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #45A29E;
+        }
+        
+        .info-section h2 {
+            color: #66FCF1;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background: #1F2833;
+            border: 2px solid #45A29E;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #66FCF1;
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.2);
+        }
+        
+        .info-card h3 {
+            color: #66FCF1;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-card p {
+            font-size: 0.95rem;
+            color: #C5C6C7;
+            line-height: 1.6;
+        }
+        
+        /* Footer Styles */
+        .footer {
+            background: #1F2833;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: #C5C6C7;
+            border-top: 2px solid #66FCF1;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-links a {
+            color: #C5C6C7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+        
+        .footer-links a:hover {
+            color: #66FCF1;
+            transform: translateY(-2px);
+            background: rgba(102, 252, 241, 0.1);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icons a {
+            color: #C5C6C7;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+        
+        .social-icons a:hover {
+            color: #66FCF1;
+            transform: translateY(-2px);
+            background: rgba(102, 252, 241, 0.1);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #45A29E;
+            color: #C5C6C7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .calculator-content {
+                order: 1;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .calculator-header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .calculator-description {
+            background: linear-gradient(135deg, #1F2833, #0B0C10);
+            border-left: 4px solid #66FCF1;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.6;
+            border-radius: 0 15px 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-circle">
+                <span>SP</span>
+            </div>
+            <h1>Calculator Minds</h1>
+        </div>
+        <div class="toolbar">
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Sleep Calculator</a></li>
+                <li><a href="#">Health Calculators</a></li>
+                <li><a href="#">Financial Calculators</a></li>
+                <li><a href="#">Other Calculators</a></li>
+            </ul>
+            
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <h3 class="sidebar-title">Calculator Categories</h3>
+                <ul class="category-list">
+                    <li class="category-item"><a href="" target="_blank">Health & Fitness</a></li>
+                    <li class="category-item"><a href="" target="_blank">Finance</a></li>
+                    <li class="category-item"><a href="" target="_blank">Math</a></li>
+                    <li class="category-item"><a href="" target="_blank">Other Calculators</a></li>
+                    <li class="category-item"><a href="" target="_blank">Age Calculator</a></li>
+                    <li class="category-item"><a href="" target="_blank">BMI Calculator</a></li>
+                    <li class="category-item"><a href="" target="_blank">Loan Calculator</a></li>
+                    <li class="category-item"><a href="" target="_blank">Currency Converter</a></li>
+                    <li class="category-item"><a href="" target="_blank">Retirement Planner</a></li>
+                </ul>
+            </aside>
+
+            <!-- Calculator Content -->
+            <main class="calculator-content">
+                <div class="calculator-header">
+                    <h1>Sleep Calculator</h1>
+                    <p>Calculate the best time to go to bed or wake up based on natural sleep cycles</p>
+                </div>
+
+                <div class="calculator-description">
+                    This sleep calculator helps you determine the optimal time to go to bed based on your wake-up time, 
+                    using the scientifically-proven 90-minute sleep cycle theory for maximum restfulness.
+                </div>
+
+                <form id="sleep-calculator-form" class="calculator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="calculation-type"><i class="fas fa-calculator"></i> I want to Calculate:</label>
+                            <select id="calculation-type" class="form-control">
+                                <option value="wake-up">Calculate bedtime based on wake-up time</option>
+                                <option value="bedtime">Calculate wake-up time based on bedtime</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time-input"><i class="fas fa-clock"></i> Time:</label>
+                            <input type="time" id="time-input" class="form-control" value="07:00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sleep-cycles"><i class="fas fa-moon"></i> Number of sleep cycles:</label>
+                            <select id="sleep-cycles" class="form-control">
+                                <option value="3">3 cycles (4.5 hours)</option>
+                                <option value="4">4 cycles (6 hours)</option>
+                                <option value="5" selected>5 cycles (7.5 hours)</option>
+                                <option value="6">6 cycles (9 hours)</option>
+                                <option value="7">7 cycles (10.5 hours)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fall-asleep-time"><i class="fas fa-hourglass-half"></i> Time to fall asleep:</label>
+                            <select id="fall-asleep-time" class="form-control">
+                                <option value="10">10 minutes</option>
+                                <option value="15" selected>15 minutes</option>
+                                <option value="20">20 minutes</option>
+                                <option value="30">30 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" id="calculate-btn" class="btn btn-primary">
+                            <i class="fas fa-calculator"></i> Calculate
+                        </button>
+                        <button type="button" id="reset-btn" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Clear
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Results Section -->
+                <div id="results-container" class="results-container">
+                    <div class="results-header">
+                        <h3 class="results-title"><i class="fas fa-bed"></i> Recommended Sleep Times</h3>
+                        <button id="close-results" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                    <div id="results-grid" class="results-grid">
+                        <!-- Results will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Information Section -->
+                <div class="info-section">
+                    <h2>Understanding Sleep Cycles</h2>
+                    <p>Sleep occurs in cycles of approximately 90 minutes each. Each cycle consists of different stages including light sleep, deep sleep, and REM sleep. Waking up between cycles, when you're in lighter sleep stages, helps you feel more refreshed and alert.</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-cloud-moon"></i> Light Sleep</h3>
+                            <p>The transition phase between wakefulness and sleep. This stage makes up about 50% of total sleep time and is crucial for mental restoration.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-moon"></i> Deep Sleep</h3>
+                            <p>The most restorative sleep stage, essential for physical recovery, growth hormone release, and cellular regeneration.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-brain"></i> REM Sleep</h3>
+                            <p>When most dreaming occurs, important for memory consolidation, learning, and emotional processing.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#about">About calculator Minds</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Calculator Minds. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const closeResults = document.getElementById('close-results');
+            const resultsContainer = document.getElementById('results-container');
+            const resultsGrid = document.getElementById('results-grid');
+            
+            calculateBtn.addEventListener('click', calculateSleepTimes);
+            resetBtn.addEventListener('click', resetCalculator);
+            closeResults.addEventListener('click', closeResultsContainer);
+            
+            function calculateSleepTimes() {
+                const calculationType = document.getElementById('calculation-type').value;
+                const timeInput = document.getElementById('time-input').value;
+                const sleepCycles = parseInt(document.getElementById('sleep-cycles').value);
+                const fallAsleepTime = parseInt(document.getElementById('fall-asleep-time').value);
+                
+                const [hours, minutes] = timeInput.split(':').map(Number);
+                const baseTime = new Date();
+                baseTime.setHours(hours, minutes, 0, 0);
+                
+                resultsGrid.innerHTML = '';
+                
+                const cycleDuration = 90;
+                const fallAsleepAdjustment = fallAsleepTime;
+                
+                let results = [];
+                
+                if (calculationType === 'wake-up') {
+                    for (let i = sleepCycles; i >= 1; i--) {
+                        const bedtime = new Date(baseTime.getTime() - (i * cycleDuration + fallAsleepAdjustment) * 60000);
+                        results.push({
+                            time: formatTime(bedtime),
+                            cycles: i,
+                            duration: formatDuration(i * cycleDuration)
+                        });
+                    }
+                } else {
+                    for (let i = 1; i <= sleepCycles; i++) {
+                        const wakeTime = new Date(baseTime.getTime() + (i * cycleDuration + fallAsleepAdjustment) * 60000);
+                        results.push({
+                            time: formatTime(wakeTime),
+                            cycles: i,
+                            duration: formatDuration(i * cycleDuration)
+                        });
+                    }
+                }
+                
+                results.forEach(result => {
+                    const resultCard = document.createElement('div');
+                    resultCard.className = 'result-card';
+                    
+                    const resultTime = document.createElement('div');
+                    resultTime.className = 'result-time';
+                    resultTime.textContent = result.time;
+                    
+                    const resultDesc = document.createElement('div');
+                    resultDesc.className = 'result-desc';
+                    resultDesc.textContent = `${result.cycles} sleep cycles (${result.duration})`;
+                    
+                    resultCard.appendChild(resultTime);
+                    resultCard.appendChild(resultDesc);
+                    resultsGrid.appendChild(resultCard);
+                });
+                
+                resultsContainer.style.display = 'block';
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            function resetCalculator() {
+                document.getElementById('sleep-calculator-form').reset();
+                resultsContainer.style.display = 'none';
+            }
+            
+            function closeResultsContainer() {
+                resultsContainer.style.display = 'none';
+            }
+            
+            function formatTime(date) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            
+            function formatDuration(minutes) {
+                const hours = Math.floor(minutes / 60);
+                const mins = minutes % 60;
+                return `${hours}h ${mins > 0 ? `${mins}m` : ''}`.trim();
+            }
+        });
+    </script>
+</body>
+</html>
